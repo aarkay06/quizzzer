@@ -1,0 +1,20 @@
+import React, { Suspense } from "react";
+import { requireUser } from "@/lib/auth";
+import { NotesIndexClient } from "@/components/NotesIndexClient";
+import { getSubjects } from "@/lib/content";
+
+export default async function NotesPage() {
+  await requireUser();
+  const subjects = getSubjects();
+  return (
+    <Suspense
+      fallback={
+        <div className="page-container">
+          <div className="card card-pad">Loading study notes…</div>
+        </div>
+      }
+    >
+      <NotesIndexClient subjects={subjects} />
+    </Suspense>
+  );
+}

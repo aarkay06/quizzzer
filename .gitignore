@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# production / test output
+/build
+/coverage
+
+# generated Prisma client
+/src/generated/
+
+# environment files (never commit credentials)
+.env
+.env.*
+!.env.example
+
+# Neon CLI local project/branch context
+.neon
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# installed by `npx impeccable install` (see AGENTS.md)
+.claude/skills/impeccable/
+.claude/agents/impeccable-*.md
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel
+
+# source PDFs for notes (copyrighted, local only)
+/referances/
